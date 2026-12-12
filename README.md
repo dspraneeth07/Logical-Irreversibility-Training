@@ -81,7 +81,9 @@ and the first valid attempt is the confirmatory one.
 The full protocol is [`prereg/Atlas-E2AGI-I-GAI-002-LandauerGap-Preregistration-v1.0.pdf`](prereg/Atlas-E2AGI-I-GAI-002-LandauerGap-Preregistration-v1.0.pdf).
 The replication code (gate wrapper, replication analysis, simulator, dry run and tests) is in `replication/`.
 
-**OSF registration:** in progress. The registration link and DOI will be listed here once OSF approves it, before any replication session runs.
+**OSF registration:** [osf.io/e9rwf](https://osf.io/e9rwf/), DOI [10.17605/OSF.IO/E9RWF](https://doi.org/10.17605/OSF.IO/E9RWF), registered 2026-12-12 before any replication session. Details and the protocol's SHA-256 are in [`prereg/OSF.md`](prereg/OSF.md).
+
+**Timeline:** study conducted 17 November 2026 · code published 23 November 2026 · replication preregistered on OSF 12 December 2026
 
 Every command runs from the repository root:
 
