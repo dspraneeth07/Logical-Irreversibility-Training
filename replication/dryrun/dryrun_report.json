@@ -1,0 +1,397 @@
+{
+  "study": "GAI-002 LandauerGap replication",
+  "date": "2026-12-12",
+  "configuration": "replication/config.replication.yaml",
+  "bootstrap_resamples": 10000,
+  "simulated_data": true,
+  "scenarios": [
+    {
+      "scenario": "null",
+      "description": "No energy term in N: the H2 interval lies inside (-0.2, 0.2).",
+      "attempts": 1,
+      "expected_selected_attempt": 1,
+      "obtained_selected_attempt": 1,
+      "expected": {
+        "H2": "SUPPORTED",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "obtained": {
+        "H2": "SUPPORTED",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "h2_r": 0.0272,
+      "h2_ci": [
+        -0.0225,
+        0.0763
+      ],
+      "attempt_validity": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "reasons": []
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "strong",
+      "description": "Energy term proportional to the residual of N, planted partial r about 0.71.",
+      "attempts": 1,
+      "expected_selected_attempt": 1,
+      "obtained_selected_attempt": 1,
+      "expected": {
+        "H2": "REFUTED",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "obtained": {
+        "H2": "REFUTED",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "h2_r": 0.724,
+      "h2_ci": [
+        0.7009,
+        0.7472
+      ],
+      "attempt_validity": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "reasons": []
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "moderate",
+      "description": "Planted partial r about 0.29: neither inside the margin nor at least 0.5.",
+      "attempts": 1,
+      "expected_selected_attempt": 1,
+      "obtained_selected_attempt": 1,
+      "expected": {
+        "H2": "INCONCLUSIVE",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "obtained": {
+        "H2": "INCONCLUSIVE",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "h2_r": 0.3223,
+      "h2_ci": [
+        0.2748,
+        0.3692
+      ],
+      "attempt_validity": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "reasons": []
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "missing_energy",
+      "description": "Both windows of cell C1, block 17 carry no energy value; the window rows exist.",
+      "attempts": 1,
+      "expected_selected_attempt": 1,
+      "obtained_selected_attempt": 1,
+      "expected": {
+        "H2": "NOT_IDENTIFIABLE",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "obtained": {
+        "H2": "NOT_IDENTIFIABLE",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "h2_r": null,
+      "h2_ci": null,
+      "attempt_validity": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "reasons": []
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "block_gate_fail",
+      "description": "Median foreign load of 3 cores in 30 of 100 blocks: 70% of blocks pass, below 80%. The session-wide rule passes.",
+      "attempts": 1,
+      "expected_selected_attempt": 1,
+      "obtained_selected_attempt": 1,
+      "expected": {
+        "H2": "INVALID",
+        "H3": "SUPPORTED",
+        "H4": "INVALID",
+        "H5": "INVALID",
+        "H6": "SUPPORTED"
+      },
+      "obtained": {
+        "H2": "INVALID",
+        "H3": "SUPPORTED",
+        "H4": "INVALID",
+        "H5": "INVALID",
+        "H6": "SUPPORTED"
+      },
+      "h2_r": 0.0058,
+      "h2_ci": [
+        -0.0488,
+        0.0589
+      ],
+      "attempt_validity": [
+        {
+          "attempt": 1,
+          "valid": false,
+          "reasons": [
+            "per-block rule: 70 of 100 blocks pass (0.70 < 0.8)"
+          ]
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "reversal_fails",
+      "description": "C6 full reversal is not exact in seed 42.",
+      "attempts": 1,
+      "expected_selected_attempt": 1,
+      "obtained_selected_attempt": 1,
+      "expected": {
+        "H2": "SUPPORTED",
+        "H3": "SUPPORTED",
+        "H4": "REFUTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "obtained": {
+        "H2": "SUPPORTED",
+        "H3": "SUPPORTED",
+        "H4": "REFUTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "h2_r": -0.0087,
+      "h2_ci": [
+        -0.0597,
+        0.0427
+      ],
+      "attempt_validity": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "reasons": []
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "proxy",
+      "description": "Proxy backend, no energy values: the sensor condition fails.",
+      "attempts": 1,
+      "expected_selected_attempt": 1,
+      "obtained_selected_attempt": 1,
+      "expected": {
+        "H2": "INVALID",
+        "H3": "SUPPORTED",
+        "H4": "INVALID",
+        "H5": "INVALID",
+        "H6": "SUPPORTED"
+      },
+      "obtained": {
+        "H2": "INVALID",
+        "H3": "SUPPORTED",
+        "H4": "INVALID",
+        "H5": "INVALID",
+        "H6": "SUPPORTED"
+      },
+      "h2_r": null,
+      "h2_ci": null,
+      "attempt_validity": [
+        {
+          "attempt": 1,
+          "valid": false,
+          "reasons": [
+            "sensor not validated (backend COMPUTATIONAL_PROXY_ONLY)"
+          ]
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "retry",
+      "description": "Attempt 1 refused by the per-block rule, attempt 2 valid: attempt 2 is analysed.",
+      "attempts": 2,
+      "expected_selected_attempt": 2,
+      "obtained_selected_attempt": 2,
+      "expected": {
+        "H2": "SUPPORTED",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "obtained": {
+        "H2": "SUPPORTED",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "h2_r": 0.0296,
+      "h2_ci": [
+        -0.0247,
+        0.0842
+      ],
+      "attempt_validity": [
+        {
+          "attempt": 1,
+          "valid": false,
+          "reasons": [
+            "per-block rule: 70 of 100 blocks pass (0.70 < 0.8)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "valid": true,
+          "reasons": []
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "cap",
+      "description": "Three attempts, all refused: no valid attempt; the last one is analysed for H3 and H6.",
+      "attempts": 3,
+      "expected_selected_attempt": 3,
+      "obtained_selected_attempt": 3,
+      "expected": {
+        "H2": "INVALID",
+        "H3": "SUPPORTED",
+        "H4": "INVALID",
+        "H5": "INVALID",
+        "H6": "SUPPORTED"
+      },
+      "obtained": {
+        "H2": "INVALID",
+        "H3": "SUPPORTED",
+        "H4": "INVALID",
+        "H5": "INVALID",
+        "H6": "SUPPORTED"
+      },
+      "h2_r": -0.0242,
+      "h2_ci": [
+        -0.0819,
+        0.0335
+      ],
+      "attempt_validity": [
+        {
+          "attempt": 1,
+          "valid": false,
+          "reasons": [
+            "per-block rule: 70 of 100 blocks pass (0.70 < 0.8)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "valid": false,
+          "reasons": [
+            "per-block rule: 70 of 100 blocks pass (0.70 < 0.8)"
+          ]
+        },
+        {
+          "attempt": 3,
+          "valid": false,
+          "reasons": [
+            "per-block rule: 70 of 100 blocks pass (0.70 < 0.8)"
+          ]
+        }
+      ],
+      "result": "PASS"
+    }
+  ],
+  "original_data_check": {
+    "folder": "results/cpu-session-1 (read only)",
+    "configuration": "config.yaml (C1 to C6, 5 blocks)",
+    "valid": true,
+    "block_gate": {
+      "blocks": 5,
+      "passing_blocks": 5,
+      "fraction_passing": 1.0,
+      "passed": true,
+      "max_reference_cv": 0.0515,
+      "max_median_foreign_cores": 1.1324
+    },
+    "expected": {
+      "r": 0.45,
+      "ci_low": -0.32,
+      "ci_high": 0.645,
+      "labels": {
+        "H2": "INCONCLUSIVE",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "between_share_ss_N": 0.927,
+      "between_share_ss_E": 0.356,
+      "between_share_cross_product": 0.667,
+      "configuration_means_partial_r": 0.854,
+      "fixed_effects_partial_r": 0.235
+    },
+    "obtained": {
+      "r": 0.45,
+      "ci_low": -0.32,
+      "ci_high": 0.645,
+      "labels": {
+        "H2": "INCONCLUSIVE",
+        "H3": "SUPPORTED",
+        "H4": "SUPPORTED",
+        "H5": "SUPPORTED",
+        "H6": "SUPPORTED"
+      },
+      "between_share_ss_N": 0.927,
+      "between_share_ss_E": 0.356,
+      "between_share_cross_product": 0.667,
+      "configuration_means_partial_r": 0.854,
+      "fixed_effects_partial_r": 0.235
+    },
+    "package_decision_H2": "AMBIGUOUS",
+    "h4_energy_difference_mj_97_5": [
+      13.2253,
+      9.7742,
+      19.0484
+    ],
+    "h5_min_log10_gap_low": 13.6898,
+    "result": "PASS"
+  },
+  "summary": {
+    "scenarios": 9,
+    "passed": 9,
+    "original_data_check": "PASS",
+    "all_pass": true
+  }
+}

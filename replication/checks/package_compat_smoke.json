@@ -1,0 +1,109 @@
+{
+  "check": "original package with ablations.blocks 0 and configurations C1 to C12",
+  "config": "replication/config.small.replication.yaml",
+  "config_equals_small_with_twelve": true,
+  "backend": "COMPUTATIONAL_PROXY_ONLY",
+  "configurations": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "ablation_blocks": 0,
+  "session_ran": true,
+  "zero_ablation": {
+    "ok": true,
+    "problems": [],
+    "ablation_rows": 1,
+    "ablation_work_rows": 0,
+    "ablation_accounting_files": 0,
+    "analysis_ablations": {},
+    "table_configurations": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12"
+    ]
+  },
+  "figure_ids_missing_before_registration": [
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "figures_without_registration": "KeyError 'C7'",
+  "registered_plot_ids": [
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "proxy_outputs": {
+    "status": "SMOKE_ONLY",
+    "figures": [
+      "GAI-002_fig1_accounting-conventions",
+      "GAI-002_fig2_erasure-per-parameter",
+      "GAI-002_fig7_reversibility-cost"
+    ],
+    "metrics_configurations": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12"
+    ]
+  },
+  "measured_figures_synthetic": [
+    "GAI-002_fig1_accounting-conventions",
+    "GAI-002_fig2_erasure-per-parameter",
+    "GAI-002_fig3_energy-vs-bound",
+    "GAI-002_fig4_gap-ratio",
+    "GAI-002_fig5_energy-vs-erasure-same-compute",
+    "GAI-002_fig6_predictors",
+    "GAI-002_fig7_reversibility-cost"
+  ],
+  "replication_analysis": {
+    "selection": {
+      "selected": 1,
+      "valid": false,
+      "reason": "no valid attempt; the last attempt with a record is analysed for H3 and H6"
+    },
+    "labels": {
+      "H2": "INVALID",
+      "H3": "SUPPORTED",
+      "H4": "INVALID",
+      "H5": "INVALID",
+      "H6": "SUPPORTED"
+    },
+    "attempt_valid": false,
+    "sensor_refused": true
+  },
+  "ok": true
+}
